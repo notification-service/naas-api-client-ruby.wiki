@@ -8,3 +8,7 @@ This will handle how we should interact with the API.
 * It configures how to retrieve the `routes` (`Client.routes`)
 * It configures how to connect to the service (`Client.connection`)
 * It provides helper mechanisms to make _requests_ with corresponding delegated `Response` objects (`Client.get`, `Client.put`, `Client.post`, `Client.patch`, `Client.head`, `Client.options`, `Client.delete`)
+* It providers helper mechanisms for the Logging
+  * `Client.request_logger`
+  * `Client.request_cache_logger`
+  * `Client.application_logger`
