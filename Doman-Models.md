@@ -9,3 +9,11 @@ This means it will take a response body from a [Request Model](https://github.co
 * It can return the object as varying primitive structures (`Array`, `Hash`, `JSON`, etc)
 * It will properly typecast the data from the response (`Date`, `DateTime`, `Boolean`, `String`, `Integer`, `Float`, `Decimal`, `Object`, etc)
 * It will setup proper associations through foreign key relationships. 
+* Given the design patterns in the API, there can be:
+  * `CollectionResponse` - this is the general collection response that will include `pagination`, `links`, `query`, and `data` (`Array`)
+  * `InstanceResponse` - this is the general instance response that will include `pagination`, `links`, `query`, and `data` (`Hash`).
+* There are models for design patterns used throughout the API:
+  * `Pagination`: This can be parsed from an HTTP header or the JSON response body. It will normalize and return a simple object to work with pagination.
+  * `Links`: This can be parsed from an HTTP header or the JSON response body. It will normalize and return a simple object to work with links.
+  * `Query`: This can be parsed from the Query String or the JSON response body. It will normalize and return a simple object to work with query (filters, facets, etc).
+  * `Errors`: This will be parsed from the HTTP status code or the JSON response body. In the case of `4XX` level errors we can return a collection of `ErrorItems`/`ErrorItem` domain models with specific information on the application errors.
