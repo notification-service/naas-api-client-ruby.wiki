@@ -1,0 +1,1 @@
+The connection has a single purpose: **To manage the connection to the underlying service.**
